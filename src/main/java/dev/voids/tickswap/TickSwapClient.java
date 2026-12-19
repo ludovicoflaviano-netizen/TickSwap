@@ -9,12 +9,14 @@ import net.minecraft.client.util.InputUtil;
 import net.minecraft.item.ItemStack;
 import net.minecraft.registry.Registries;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 import java.util.ArrayDeque;
 import java.util.Queue;
 
 public final class TickSwapClient implements ClientModInitializer {
     private static final Queue<Step> QUEUE = new ArrayDeque<>();
+    private static final KeyBinding.Category CATEGORY = KeyBinding.Category.create(Identifier.of("tickswap", "main"));
     private static int ticksUntilNext;
     private static int restoreSlot;
     private static KeyBinding stunSlam,lunge,density,breach,shieldStun,openSettings;
@@ -30,7 +32,7 @@ public final class TickSwapClient implements ClientModInitializer {
         openSettings=bind("key.tickswap.settings",GLFW.GLFW_KEY_O);
         ClientTickEvents.END_CLIENT_TICK.register(TickSwapClient::tick);
     }
-    private static KeyBinding bind(String name,int key) { return KeyBindingHelper.registerKeyBinding(new KeyBinding(name,InputUtil.Type.KEYSYM,key,"category.tickswap")); }
+    private static KeyBinding bind(String name,int key) { return KeyBindingHelper.registerKeyBinding(new KeyBinding(name,InputUtil.Type.KEYSYM,key,CATEGORY)); }
     private static void tick(MinecraftClient c) {
         if(openSettings.wasPressed() && c.player!=null) { c.setScreen(new TickSwapSettingsScreen(c.currentScreen)); return; }
         if(c.player==null||c.world==null||c.currentScreen!=null) return;
@@ -42,7 +44,7 @@ public final class TickSwapClient implements ClientModInitializer {
         if(shieldStun.wasPressed()) run(c,"Shield stun",Kind.AXE,Kind.RESTORE,true);
         if(!QUEUE.isEmpty()) {
             if(ticksUntilNext>0) ticksUntilNext--;
-            else { Step s=QUEUE.poll(); if(s!=null) { c.player.getInventory().selectedSlot=s.slot(); ticksUntilNext=s.waitAfter(); } }
+            else { Step s=QUEUE.poll(); if(s!=null) { c.player.getInventory().setSelectedSlot(s.slot()); ticksUntilNext=s.waitAfter(); } }
         }
     }
     private enum Kind { AXE,MACE,SPEAR,RESTORE }
@@ -56,8 +58,8 @@ public final class TickSwapClient implements ClientModInitializer {
     }
     private static void run(MinecraftClient c,String label,Kind first,Kind second,boolean restore) {
         if(!QUEUE.isEmpty()) { if(TickSwapConfig.safeMode) notify(c,"Safe mode: sequence already running"); return; }
-        int a=find(c,first), b=second==Kind.RESTORE?c.player.getInventory().selectedSlot:find(c,second);
-        restoreSlot=c.player.getInventory().selectedSlot;
+        int a=find(c,first), b=second==Kind.RESTORE?c.player.getInventory().getSelectedSlot():find(c,second);
+        restoreSlot=c.player.getInventory().getSelectedSlot();
         if(TickSwapConfig.autoDetect && a<0) { notify(c,"No matching item found in hotbar"); return; }
         if(TickSwapConfig.autoDetect && b<0) { notify(c,"Second item not found in hotbar"); return; }
         if(!TickSwapConfig.autoDetect) { notify(c,"Enable auto-detect to use item-aware sequences"); return; }
