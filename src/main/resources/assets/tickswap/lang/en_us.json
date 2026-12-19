@@ -1,0 +1,9 @@
+{
+  "category.tickswap": "TickSwap",
+  "key.tickswap.stun_slam": "Stun slam swap",
+  "key.tickswap.lunge_swap": "Lunge swap",
+  "key.tickswap.density_swap": "Density swap",
+  "key.tickswap.breach_swap": "Breach swap",
+  "key.tickswap.shield_stun": "Shield stun swap",
+  "key.tickswap.safe_mode": "Toggle safe mode"
+}

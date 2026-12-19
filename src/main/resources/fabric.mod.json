@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "tickswap",
+  "version": "${version}",
+  "name": "TickSwap",
+  "description": "Tick-delayed, user-triggered PvP hotbar swap sequences with a conservative safe mode.",
+  "authors": ["Void"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.void.tickswap.TickSwapClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
