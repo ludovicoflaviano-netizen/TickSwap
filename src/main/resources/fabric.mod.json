@@ -3,7 +3,7 @@
   "id": "tickswap",
   "version": "${version}",
   "name": "TickSwap",
-  "description": "Tick-delayed, user-triggered PvP hotbar swap sequences with a conservative safe mode.",
+  "description": "Automatic tick-delayed hotbar swapping for entity combat.",
   "authors": ["Void"],
   "license": "MIT",
   "environment": "client",
