@@ -1,4 +1,4 @@
-package dev.void.tickswap;
+package dev.voids.tickswap;
 
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;

@@ -7,7 +7,7 @@
   "authors": ["Void"],
   "license": "MIT",
   "environment": "client",
-  "entrypoints": { "client": ["dev.void.tickswap.TickSwapClient"] },
+  "entrypoints": { "client": ["dev.voids.tickswap.TickSwapClient"] },
   "depends": {
     "fabricloader": ">=0.18.0",
     "minecraft": "~1.21.11",

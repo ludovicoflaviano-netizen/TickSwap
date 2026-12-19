@@ -1,4 +1,4 @@
-package dev.void.tickswap;
+package dev.voids.tickswap;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -13,7 +13,6 @@ import org.lwjgl.glfw.GLFW;
 import java.util.ArrayDeque;
 import java.util.Queue;
 
-/** Tick-delayed, client-side hotbar assistance. It never performs attacks or sends custom packets. */
 public final class TickSwapClient implements ClientModInitializer {
     private static final Queue<Step> QUEUE = new ArrayDeque<>();
     private static int ticksUntilNext;

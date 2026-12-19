@@ -1,4 +1,4 @@
-package dev.void.tickswap;
+package dev.voids.tickswap;
 
 import net.minecraft.client.MinecraftClient;
 import java.io.IOException;
